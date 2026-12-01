@@ -4,10 +4,8 @@ document.documentElement.classList.add('js');
 document.addEventListener('DOMContentLoaded', () => {
   initNavbar();
   initHomeStickyNavbar();
-  initRailScrollSpy();
   initBlogFilter();
   initLocalClock();
-  initActiveNavLink();
   initCompanion();
 });
 
@@ -99,35 +97,10 @@ function initHomeStickyNavbar() {
   observer.observe(hero);
 }
 
-function initRailScrollSpy() {
-  const links = [...document.querySelectorAll('[data-rail-link]')];
-  if (!links.length || !('IntersectionObserver' in window)) return;
-
-  const ids = [...new Set(links.map(link => link.dataset.railLink))];
-  const sections = ids
-    .map(id => ({ id, el: document.getElementById(id) }))
-    .filter(item => item.el);
-
-  const setCurrent = activeId => {
-    links.forEach(link => {
-      const active = link.dataset.railLink === activeId;
-      link.classList.toggle('is-active', active);
-      link.classList.toggle('active', active);
-      if (active) link.setAttribute('aria-current', 'page');
-      else link.removeAttribute('aria-current');
-    });
-  };
-
-  const observer = new IntersectionObserver(entries => {
-    const visible = entries.filter(e => e.isIntersecting).sort((a, b) => b.intersectionRatio - a.intersectionRatio);
-    if (visible.length) setCurrent(visible[0].target.id);
-  }, { rootMargin: '-18% 0px -55% 0px', threshold: [0.1, 0.35] });
-
-  sections.forEach(({ el }) => observer.observe(el));
-}
-
 function initBlogFilter() {
-  const buttons = [...document.querySelectorAll('.filter-btn')];
+  const group = document.querySelector('.blog-filter');
+  if (!group) return;
+  const buttons = [...group.querySelectorAll('button[data-tag]')];
   const cards = [...document.querySelectorAll('.writing-entry[data-tags]')];
   if (!buttons.length || !cards.length) return;
 
@@ -144,18 +117,17 @@ function initBlogFilter() {
     });
     buttons.forEach(btn => {
       const active = (btn.dataset.tag || '').toLowerCase() === wanted;
-      btn.classList.toggle('active', active);
       btn.setAttribute('aria-pressed', String(active));
     });
     if (status) {
-      status.textContent = wanted === 'all' ? `显示全部 ${shown} 篇笔记` : `主题「${tag}」：${shown} 篇笔记`;
+      status.textContent = wanted === 'all' ? `${shown} 篇公开笔记` : `${tag} · ${shown} 篇笔记`;
     }
   }
 
   buttons.forEach(btn => {
-    btn.setAttribute('aria-pressed', btn.classList.contains('active') ? 'true' : 'false');
-    btn.addEventListener('click', () => applyFilter(btn.dataset.tag || 'all'));
+    btn.addEventListener('click', () => applyFilter(btn.dataset.tag));
   });
+  group.hidden = false;
 }
 
 function initLocalClock() {
@@ -168,19 +140,6 @@ function initLocalClock() {
   };
   render();
   window.setInterval(render, 60000);
-}
-
-function initActiveNavLink() {
-  const path = window.location.pathname.replace(/\/index\.html$/, '/');
-  document.querySelectorAll('.navbar .nav-link').forEach(link => {
-    const rawHref = link.getAttribute('href') || '';
-    if (rawHref.startsWith('#')) return;
-    const target = new URL(rawHref, window.location.href).pathname.replace(/\/index\.html$/, '/');
-    const isMatch = path === target || (target.endsWith('/blog.html') && path.includes('/blog/')) || (target.endsWith('/projects.html') && path.includes('/projects/'));
-    link.classList.toggle('active', isMatch);
-    if (isMatch) link.setAttribute('aria-current', 'page');
-    else link.removeAttribute('aria-current');
-  });
 }
 
 function initCompanion() {

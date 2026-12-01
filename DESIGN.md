@@ -169,29 +169,29 @@ A disciplined 16-color midnight palette contrasts high-luminance warm paper ink 
 **Character:** Crisp 12px-grid pixel display typography anchors the PC-98 workstation voice across both Chinese and English headings without synthetic weight distortion, while clean system sans keeps dense multi-bullet engineering dossiers effortless to scan and `Share Tech Mono` enforces tabular precision on dates, rankings, and evaluation scores.
 
 ### Hierarchy
-- **Display** (`400`, `clamp(26px, 3.25vw, 48px)`, `1.18`): Homepage hero headline (`#hero-title`) and inner page H1 titles (`clamp(28px, 3.8vw, 48px)`).
+- The homepage H1 sets the pixel name at `clamp(2.65rem, 4.65vw, 4.25rem)`. The research direction uses semibold Chinese sans at `clamp(1.5rem, 2.35vw, 2.25rem)`. Phones start at 40px for the name and 20px for the direction on the following line.
 - **Headline** (`400`, `clamp(24px, 2.7vw, 36px)`, `1.2`): Major numbered section headings (`02 / 论文研究`–`05 / 技术笔记`) and left-rail brand lockup (`clamp(24px, 2vw, 28px)`).
-- **Title** (`400`, `1rem–1.28rem`, `1.15–1.4`): Window bar titles, paper titles, experience organization names, rail nav items (`clamp(17px, 1.38vw, 19.5px)`), and primary/secondary CTAs.
-- **Body** (`400`, `0.94rem–1rem`, `1.72–1.75`): Dossier copy, technical summaries, and archive descriptions (constrained to `72ch` max measure on page leads and `760px` on historical essays).
-- **Label** (`400`, `0.75rem–0.86rem`, `1.1–1.4`, `0.04em–0.08em`): Monospace dates, tags, `PROFILE.DAT` keys, evaluation conditions, and navigation indices (`tabular-nums` on all numeric metrics and tables). Minimum UI text floor is `0.75rem` (`12px`).
+- Window bars retain native-weight pixel lettering. Research and notebook entry titles use `--item-title-size` (18–23.2px) in semibold system sans. Site navigation and reading actions use the same sans family.
+- Research descriptions and writing summaries use `--reading-size` (16–18px). Supporting facts use `--detail-size` (14.4–16px). Historical essays keep their 760px reading measure.
+- Monospace labels are `0.75rem–0.86rem` for dates, tags, `PROFILE.DAT` keys and evaluation conditions. Numeric metrics and tables use tabular figures.
 
 ### Named Rules
 **The Native Pixel Weight Rule.** Never apply `font-weight: 700` to `Fusion Pixel 12px`; render all pixel display headings at native `400` weight so browsers do not smear pixel edges with synthetic faux-bold.
 
-**The Bilingual Unity Rule.** Every heading mixing Chinese and English uses the self-hosted `Fusion Pixel 12px` subset rather than letting CJK fall back to smooth platform sans, and omits extra ASCII spaces around full-width middle dots (`·`) in display headlines.
+Use the same type family for Chinese and Latin within each role. The name, section headings and window captions use Fusion Pixel. Research directions, article list titles, navigation and reading copy use the system Chinese sans stack.
 
 ## Layout
 
 Desktop (`> 960px`) opens with a locked full-viewport `.pc98-stage` grid (`min-height: clamp(660px, 55.8vw, 820px)`, `gap: 8px`, `padding: 4px 4px 6px 4px`):
-- **Column 1 (`clamp(186px, 14vw, 206px)`)**: Full-height fixed left navigation rail spanning rows 1–2, holding the 56px pixel emblem + brand lockup, 6 numbered navigation links (`min-height: 46px`), and the docked bottom `PROFILE.DAT` coordinates partition.
-- **Column 2, Row 1 (`minmax(410px, 1.62fr)`)**: Full-bleed twilight hero canvas (zero outer border) where the Bayer-dithered Agent Core illustration anchors the right edge and the spectrum strip, H1, two-line summary, and dual CTAs occupy the left foreground.
-- **Column 2, Row 2 (`minmax(244px, 1fr)`)**: Three docked evidence windows split `1.65fr / 1.25fr / 0.72fr` (`RESEARCH & INDUSTRY`, `COMPETITIONS & EVAL`, `LINKS.LOG`).
+- Column 1 spans all three rows. Its 56px emblem sits above four site links with 46px minimum targets. The author profile docks at the bottom.
+- The first row in column 2 contains the pixel illustration, name, research direction, identity line, reading guide and two primary links.
+- The second row holds the three in-page anchors. The third contains `RESEARCH & INDUSTRY`, `COMPETITIONS & EVAL` and `LINKS.LOG` in a `1.65fr / 1.25fr / 0.72fr` grid.
 
 Below the fold (`index.html`) and on inner pages (`projects.html`, `blog.html`, `about.html`, `projects/reposocratic.html`), content aligns to a centered `min(1240px, calc(100% - 40px))` shell with `clamp(44px, 5.5vw, 76px)` vertical section rhythm. On desktop `index.html`, scrolling past `.pc98-stage` reveals the fixed `60px` top `.navbar` synced via `IntersectionObserver` so below-the-fold sections never lose navigation.
 
 **Responsive breakpoints:**
 - `<= 1120px`: Dock row shifts to 2 columns with `LINKS.LOG` spanning full width horizontally; 6-node process flows fold to 3 columns.
-- `<= 960px`: Left rail hides, fixed `60px` top navbar takes over, and the hero canvas converts to an unwashed `2.15 / 1` top pixel plate band above solid Space Navy copy (`display: none` scrim) so the illustration stays clear on phones. Multi-column grids collapse to 1 column.
+- At 960px and below, the fixed top bar handles navigation. The name and research direction sit above the illustrated guide, followed by the paper and project links.
 - `<= 768px`: Mobile slide-over drawer (`min(290px, 84vw)`) with Escape/overlay dismissal, `inert` management, and focus restoration.
 - `<= 480px` / `<= 420px`: Compact table padding keeps 3-column evaluation tables 100% unclipped down to `320px`; 4-column tables scroll horizontally with an explicit `.pc98-scroll-hint` cue.
 
@@ -213,7 +213,7 @@ This system uses **zero drop shadows and zero backdrop blur**. Depth is construc
 
 ## Shapes
 
-Every PC-98 container, button, tag, nav item, table, and archive row enforces **strict `0px` square corners**. No rounded pills or `3px–8px` modern card radii appear on PC-98 chrome. Structural icons (`▶` carets, `─ □ ×` window controls) render as `shape-rendering="crispEdges"` inline SVGs on integer 8×8 or 38×10 grids; list markers render as crisp 5×5px solid amber squares.
+PC-98 containers, buttons, tags, navigation items and tables use square corners. Directional carets use an 8×8 grid and list markers are 5×5px amber squares. Controls in window headers correspond to real actions.
 
 ## Components
 
@@ -226,7 +226,7 @@ Tactile, double-beveled hardware console keys with crisp pixel carets and steppe
 
 ### Chips & Status Tags
 High-contrast rectangular verification badges marking venues, rankings, and technical stacks.
-- **Style:** `0px` corners, `Share Tech Mono` `0.76rem` bold (`padding: 3px 8px`), dark Space Navy text on Cyan (`EMNLP 2026`), Lime (`86.5%`, `全国第 5 名`), or Amber (`NAACL 在审`, `INTERN`, `Top 23%`) fills; tech stack chips sit on Space Navy with `1px solid #344a84` borders and Silver Muted text.
+- Status tags use square corners, 0.76rem `Share Tech Mono` and 3px by 8px padding. Cyan or amber fills distinguish publication and review status. Tech stack tags use a Space Navy surface and a fine steel border.
 - **State:** Blog filter buttons (`.filter-btn`) default to Ink Panel with Steel border and switch to Vermilion Magenta with Warm Paper border when `.active` (`aria-pressed="true"`).
 
 ### Windows & Cards
@@ -238,22 +238,22 @@ Modular PC-98 application windows dividing dossiers, papers, internships, and co
 
 ### Navigation
 Dual-surface navigation honoring both the desktop PC-98 workstation frame and mobile/scrolled ergonomics.
-- **Desktop First Viewport:** Fixed left `.pc98-rail` (`14vw` clamped `186–206px`) with 56px pixel emblem, `Fusion Pixel 12px` wordmark, and 6 numbered rows (`01`–`06`) where active items receive a dithered Steel Chrome fill, Warm Paper border, and crisp SVG yellow caret.
+- The desktop rail, top bar and footer use 首页, 项目, 笔记 and 关于 in this order. The current rail link has a dithered Steel Chrome fill and Warm Paper border. In-page anchors sit between the hero and the docked windows.
 - **Desktop Scrolled & Inner Pages:** Fixed `60px` top `.navbar` with `2px solid #f0e0ba` bottom border + `2px` Steel shadow; synced to scroll position via `IntersectionObserver` on `index.html`.
 - **Mobile (`<= 768px`):** `44×44px` square hamburger toggle opening a right-docked `min(290px, 84vw)` drawer with `inert` background handling, `Escape` dismissal, and focus restoration.
 
 ### Signature Component: PC-98 Docked Metric Ledger & `PROFILE.DAT`
 Replaces decorative gauges and filler imagery with scannable tabular evidence.
 - **`PROFILE.DAT`**: Docked directly into the bottom compartment of `.pc98-rail` via a single `2px solid #f0e0ba` top divider (no nested double frame), holding cyan monospace keys (`FOCUS`, `EDU`, `HONORS`, `BASE`), live `UTC+8` Fuzhou time, and direct GitHub/Email links.
-- **`COMPETITIONS & EVAL`**: Flat hairline-dashed rows (`1px dashed #344a84`, zero nested card borders) pairing clickable benchmark titles/conditions on the left with right-aligned tabular `Fusion Pixel 12px` cyan/lime/amber scores (`0.703`, `86.5%`, `Top 23%`).
+- `RESEARCH & INDUSTRY` uses one shared frame and a fine divider between the two full-row links. Hover and keyboard focus highlight the current link. `COMPETITIONS & EVAL` pairs each evaluation condition with its score (0.703, 86.5% or 0.18).
 
 ## Do's and Don'ts
 
 ### Do:
 - **Do** frame primary sections and dossiers inside sharp `0px` double-beveled PC-98 windows with dithered steel titlebars and at most one `<h3>` per `<article>`.
 - **Do** keep all display typography in self-hosted `Fusion Pixel 12px` at native `font-weight: 400`, and keep all UI text at or above `0.75rem` (`12px`).
-- **Do** stage raster pixel plates cleanly on mobile as an unwashed top band (`aspect-ratio: 2.15 / 1`) above solid `#090b28` copy instead of burying them under heavy dark overlays.
-- **Do** use `shape-rendering="crispEdges"` inline SVGs for carets and window controls, and CSS 5×5px squares for bullet markers.
+- Keep mobile hero text on solid Space Navy and the reading guide on its illustrated band.
+- Use `shape-rendering="crispEdges"` for pixel carets and CSS 5×5px squares for bullet markers.
 - **Do** keep 3-column data tables natively readable at `320px` and attach explicit scroll cues when wider 4-column tables require horizontal scrolling.
 
 ### Don't:

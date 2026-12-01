@@ -3,20 +3,20 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="宋林蔚的开源项目与竞赛工程：WenQu / RepoSocratic 模型后训练、Kaggle Name That LLM 银牌区、Gemma 4 Developer Agent、OpenSOP-Agent 与早期项目归档。">
+  <meta name="description" content="宋林蔚的开源项目与竞赛工程，涵盖 WenQu / RepoSocratic 模型后训练、Kaggle 大模型来源归因、Gemma 4 编码 Agent 与 OpenSOP-Agent。">
   <meta name="theme-color" content="#090b28">
   <link rel="canonical" href="https://fjnuslw.github.io/projects.html">
   <meta property="og:type" content="website">
   <meta property="og:title" content="竞赛与开源 · 宋林蔚">
-  <meta property="og:description" content="WenQu / RepoSocratic 后训练、Kaggle Name That LLM 公榜银牌区、Gemma 4 轨迹 SFT 与 OpenSOP-Agent。">
+  <meta property="og:description" content="WenQu / RepoSocratic 后训练、Kaggle 大模型来源归因、Gemma 4 轨迹微调与 OpenSOP-Agent。">
   <meta property="og:url" content="https://fjnuslw.github.io/projects.html">
   <meta property="og:image" content="https://fjnuslw.github.io/assets/og-evidence-ledger.png">
   <meta name="twitter:card" content="summary_large_image">
   <title>竞赛与开源 · 宋林蔚</title>
   <link rel="icon" href="favicon.ico?v=a79848d9cb" sizes="16x16 32x32 48x48">
   <link rel="icon" href="favicon.svg?v=2e5423d876" type="image/svg+xml" sizes="any">
-  <link rel="stylesheet" href="css/style.css?v=780a2da447">
-  <link rel="stylesheet" href="css/portfolio.css?v=ebb2545334">
+  <link rel="stylesheet" href="css/style.css?v=2599b23d50">
+  <link rel="stylesheet" href="css/portfolio.css?v=b38f250fd8">
 </head>
 <body class="pc98-page pc98-inner project-page">
   <a class="skip-link" href="#main-content">跳到主要内容</a>
@@ -28,10 +28,10 @@
       </a>
       <button class="nav-toggle" type="button" aria-label="打开菜单" aria-expanded="false" aria-controls="primary-navigation"><span></span><span></span></button>
       <ul class="nav-menu" id="primary-navigation">
-        <li><a class="nav-link" href="index.html"><span class="nav-idx">01</span>实证总览</a></li>
-        <li><a class="nav-link active" href="projects.html" aria-current="page"><span class="nav-idx">02</span>竞赛与开源</a></li>
-        <li><a class="nav-link" href="blog.html"><span class="nav-idx">03</span>技术笔记</a></li>
-        <li><a class="nav-link" href="about.html"><span class="nav-idx">04</span>关于</a></li>
+        <li><a class="nav-link" href="index.html">首页</a></li>
+        <li><a class="nav-link" href="projects.html" aria-current="page">项目</a></li>
+        <li><a class="nav-link" href="blog.html">笔记</a></li>
+        <li><a class="nav-link" href="about.html">关于</a></li>
       </ul>
       <a class="nav-gh" href="https://github.com/fjnuslw" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
     </div>
@@ -97,12 +97,11 @@
           <article class="pc98-window" id="name-that-llm">
             <header class="pc98-window-bar">
               <h3>02 · KAGGLE NAME THAT LLM（大模型来源归因 · 2026.11）</h3>
-              <span class="pc98-tag is-cyan">公榜银牌区 · 255 / 6,514</span>
             </header>
             <div class="pc98-exp-grid">
               <div class="pc98-exp-org">
                 <div class="pc98-comp-metric">BA 0.703</div>
-                <p class="pc98-exp-role">Public Top 3.9%</p>
+                <p class="pc98-exp-role">公榜均衡准确率</p>
                 <p class="pc98-exp-period">2026.11 · Kaggle</p>
                 <div class="pc98-action-row" style="margin-top:14px;">
                   <a class="pc98-link-btn is-primary" href="https://www.kaggle.com/code/fjnulinweisong/name-that-llm-g07-technical-report" target="_blank" rel="noopener noreferrer">Kaggle 报告 ↗</a>
@@ -124,12 +123,11 @@
           <article class="pc98-window" id="gemma-agent">
             <header class="pc98-window-bar">
               <h3>03 · KAGGLE GEMMA 4 DEVELOPER AGENT（编码 Agent 轨迹 SFT · 2026.10–11）</h3>
-              <span class="pc98-tag is-amber">Public 0.18 · Top 23%</span>
             </header>
             <div class="pc98-exp-grid">
               <div class="pc98-exp-org">
-                <div class="pc98-comp-metric is-amber">Top 23%</div>
-                <p class="pc98-exp-role">990 Audited Turns</p>
+                <div class="pc98-comp-metric is-amber">0.18</div>
+                <p class="pc98-exp-role">Kaggle 公榜得分</p>
                 <p class="pc98-exp-period">2026.10 – 2026.11</p>
                 <div class="pc98-action-row" style="margin-top:14px;">
                   <a class="pc98-link-btn is-primary" href="https://www.kaggle.com/code/fjnulinweisong/gemma-agent-trajectory-sft" target="_blank" rel="noopener noreferrer">Kaggle 报告 ↗</a>
@@ -139,7 +137,7 @@
               <div style="display:flex;flex-direction:column;gap:12px;">
                 <ul class="pc98-bullet-list">
                   <li><strong>轨迹审计与冻结：</strong>基于 ADK 审计机制过滤与冻结 990 回合编码 Agent 有效交互轨迹，保障长程工具调用监督信号干净可控。</li>
-                  <li><strong>31B 长上下文微调与导出：</strong>面向 Gemma-31B 实现四卡 FSDP2 分布式训练、2.7 万 token 上下文窗口 LoRA 适配及 vLLM 部署导出。</li>
+                  <li><strong>31B 长上下文微调与导出：</strong>面向 Gemma-31B 实现四卡 FSDP2 分布式训练、2.7 万 token 上下文窗口 LoRA 适配及 vLLM 部署导出。此次提交的公榜成绩为 0.18（Top 23%）。</li>
                 </ul>
                 <ul class="pc98-tech-tags" aria-label="Gemma 4 Agent 技术栈">
                   <li>Gemma-31B</li><li>ADK 审计</li><li>4×GPU FSDP2</li><li>27k Context LoRA</li><li>vLLM</li>
@@ -257,9 +255,9 @@
         </div>
       </div>
       <nav class="footer-nav" aria-label="页脚导航">
-        <a href="index.html">总览</a>
-        <a href="projects.html">竞赛与开源</a>
-        <a href="blog.html">技术笔记</a>
+        <a href="index.html">首页</a>
+        <a href="projects.html">项目</a>
+        <a href="blog.html">笔记</a>
         <a href="about.html">关于</a>
         <a href="https://github.com/fjnuslw" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
         <a href="https://openreview.net/profile?id=%7ELinwei_Song1" target="_blank" rel="noopener noreferrer">OpenReview ↗</a>
@@ -270,6 +268,6 @@
       </div>
     </div>
   </footer>
-  <script src="js/main.js?v=0dd728d5e6"></script>
+  <script src="js/main.js?v=4523ba8d02"></script>
 </body>
 </html>

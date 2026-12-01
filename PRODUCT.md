@@ -16,7 +16,7 @@ Serve as Linwei Song's canonical public technical portfolio and research archive
 
 ## Positioning
 
-Unlike generic developer portfolios built around boilerplate slogans, mock demos, and unverified badges, this site anchors every claim directly to concrete research artifacts, experimental protocols, and reproducible public repositories — spanning published EMNLP 2026 research, active industrial Agent post-training (3D live-tour datasets, skill hot-swap harnesses, 8×A800 GRPO), top-3.9% Kaggle silver-zone solutions, and open-weight LoRA releases with explicit scope and boundary disclosures.
+The homepage introduces Linwei as an EMNLP 2026 first author and Kaggler. Visitors can follow his multi-hop retrieval paper, industrial Agent post-training work, competition reports and open-weight LoRA releases. Individual competition records supply the scores, standings and evaluation conditions.
 
 ## Operating Context
 

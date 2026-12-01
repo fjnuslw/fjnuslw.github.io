@@ -5,7 +5,7 @@
     "date": "2026-08-13",
     "readTime": "17 min",
     "excerpt": "从一次中断的研究任务出发，拆开任务契约、事件记录、检查点与状态投影，并用 Research-to-Spec 演示怎样安全恢复。",
-    "tags": ["Agent", "状态管理", "Skill"],
+    "tags": ["Agent", "状态管理", "Skill", "工程复盘"],
     "color": "coral",
     "icon": "ST",
     "url": "blog/agent-status-spine.html"
@@ -16,7 +16,7 @@
     "date": "2026-08-12",
     "readTime": "16 min",
     "excerpt": "从一次逐 token 生成出发，讲清缓存了什么、为什么只存 K/V、显存怎样增长，以及稳定前缀怎样影响 Agent 架构。",
-    "tags": ["LLM", "推理", "Agent"],
+    "tags": ["LLM", "推理", "Agent", "推理与缓存"],
     "color": "emerald",
     "icon": "KV",
     "url": "blog/kv-cache-reuse.html"
@@ -27,7 +27,7 @@
     "date": "2026-07-08",
     "readTime": "18 min",
     "excerpt": "把语义地形、采样分布、长上下文、CoT、解码策略和 Agent 实践串成一套上下文设计框架，并补 18 个可迁移工作例子。",
-    "tags": ["LLM", "Agent", "思考"],
+    "tags": ["LLM", "Agent", "思考", "推理与缓存"],
     "color": "violet",
     "icon": "AI",
     "url": "blog/semantic-terrain-context-engineering.html"
@@ -37,8 +37,8 @@
     "title": "推荐阅读：Claude Code 工作原理可视化合集",
     "date": "2026-07-06",
     "readTime": "4 min",
-    "excerpt": "把一个 Claude Code 内部机制可视化合集放进博客栏：请求结构、缓存、工具调用、权限、Skills、压缩等主题都有交互演示。本站以内嵌预览和出处链接形式展示，不重新托管原始文件。",
-    "tags": ["Agent", "Claude Code", "可视化"],
+    "excerpt": "跟着原作者的交互图解，看看 Claude Code 怎样组织请求、复用提示缓存，以及在工具调用前检查权限。",
+    "tags": ["Agent", "Claude Code", "可视化", "推理与缓存"],
     "color": "amber",
     "icon": "✨",
     "url": "blog/claude-code-visuals.html"
@@ -48,8 +48,8 @@
     "title": "小 VLM 的 function calling 有多不稳定：一次 probe→stream 架构重构",
     "date": "2026-07-05",
     "readTime": "15 min",
-    "excerpt": "Local Window Copilot 早期迭代复盘：小 VLM function calling、probe content、对话惰性与 prefix cache。文首已补充 2026-08-24 的锁窗、分层观测与双账本当前主线。",
-    "tags": ["Agent", "VLM", "架构"],
+    "excerpt": "从小视觉模型的工具调用失误说起，看 Local Window Copilot 怎样拆分探测请求与流式输出，以及前缀缓存带来的取舍。",
+    "tags": ["Agent", "VLM", "架构", "桌面 Agent", "工程复盘"],
     "color": "cyan",
     "icon": "🔧",
     "url": "blog/small-vlm-function-calling-instability.html"
@@ -59,8 +59,8 @@
     "title": "为什么「看见屏幕」还不够：桌面 AI 伙伴的上下文管理踩坑",
     "date": "2026-07-04",
     "readTime": "12 min",
-    "excerpt": "桌面 Agent 原型期失败复盘：摘要陷阱、VLM 可见度、对话断线与上下文边界。当前实现已转向物理窗口锁定、跨帧 Evidence Graph 与 SQLite WAL 双账本。",
-    "tags": ["Agent", "VLM", "思考"],
+    "excerpt": "从一次桌面助手的对话断线说起，对照窗口观察、跨帧证据与对话记录，看看摘要漏掉了什么。",
+    "tags": ["Agent", "VLM", "思考", "桌面 Agent", "工程复盘"],
     "color": "rose",
     "icon": "💭",
     "url": "blog/desktop-agent-context-pitfalls.html"

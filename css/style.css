@@ -65,7 +65,9 @@
   unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
 
-@view-transition { navigation: auto; }
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  @view-transition { navigation: auto; }
+}
 
 :root {
   /* PC-98 锁定十六色调色板 (00–0F) */
@@ -93,7 +95,7 @@
 
   /* 三声部无外链字体栈（自托管 Fusion Pixel 12px 像素展示体 + 正文黑体 + 等宽代码） */
   --font-display: "Fusion Pixel 12px", "Saira Condensed", sans-serif;
-  --font-sans: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei UI", "Microsoft YaHei", "Segoe UI", system-ui, sans-serif;
+  --font-sans: "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", "Noto Sans SC", "Hiragino Sans GB", system-ui, sans-serif;
   --font-ui: var(--font-sans);
   --font-mono: "Share Tech Mono", "Cascadia Code", Consolas, "SF Mono", Menlo, monospace;
   --font-code: var(--font-mono);
@@ -136,6 +138,9 @@
   --text-2xl: 1.5rem;
   --text-3xl: 1.875rem;
   --text-4xl: 2.25rem;
+  --reading-size: clamp(1rem, .96rem + .18vw, 1.125rem);
+  --item-title-size: clamp(1.125rem, 1.04rem + .45vw, 1.45rem);
+  --detail-size: clamp(.9rem, .87rem + .15vw, 1rem);
 
   --space-1: .25rem; --space-2: .5rem; --space-3: .75rem; --space-4: 1rem; --space-5: 1.25rem;
   --space-6: 1.5rem; --space-8: 2rem; --space-10: 2.5rem; --space-12: 3rem; --space-16: 4rem;
@@ -293,7 +298,7 @@ body.ledger-page :focus-visible {
 .post-header h1 { font-size: clamp(28px, 4.2vw, 48px); line-height: 1.22; margin: 14px 0 18px; }
 .post-meta, .tags-group { display: flex; flex-wrap: wrap; gap: 8px 14px; align-items: center; font: .875rem/1.6 var(--font-mono); color: var(--muted); }
 .tag { padding: 3px 10px; border: 1px solid var(--line-strong); border-radius: 2px; font-size: .75rem; color: var(--ink-2); background: var(--paper-2); }
-.post-content { width: min(var(--max-width), calc(100% - 32px)); margin: 36px auto 80px; font-size: 1.04rem; line-height: 1.9; color: var(--ink-2); }
+.post-content { width: min(var(--max-width), calc(100% - 32px)); margin: 36px auto 80px; font-size: clamp(1.0625rem, 1rem + .18vw, 1.16rem); line-height: 1.85; color: var(--ink-2); }
 .post-content > * + * { margin-top: 1.25em; }
 .post-content h2 { margin-top: 2.3em; padding-top: .85em; border-top: 1px solid var(--line); font-size: clamp(22px, 2.6vw, 30px); color: var(--ink); }
 .post-content h3 { margin-top: 1.65em; font-size: clamp(18px, 2vw, 22px); color: var(--ink); }
