@@ -8,13 +8,14 @@ export const publicPages = [
   'demos/local-window-copilot/index.html'
 ];
 export const publicFiles = [
-  ...publicPages, 'blog/posts.json', 'favicon.svg', 'robots.txt', 'sitemap.xml',
+  ...publicPages, 'blog/posts.json', 'favicon.svg', 'favicon.ico', 'robots.txt', 'sitemap.xml',
   'css/style.css', 'css/portfolio.css', 'css/article-agent-status.css',
   'css/article-kv-cache.css', 'css/project-research-to-spec.css', 'js/main.js',
   'assets/og-evidence-ledger.png',
   'assets/plates/brand-emblem.png',
   'assets/plates/hero-skyline.png',
   'assets/plates/hero-dither-bar.png',
+  'assets/plates/xiaozhi-white.png',
   'assets/fonts/fusion-pixel-12px-sc.woff2',
   'assets/fonts/FUSION-PIXEL-OFL.txt',
   'assets/fonts/saira-condensed-400-latin.woff2',

@@ -1,6 +1,6 @@
 # 个人网站基线
 
-更新：2026-11-27。网站作者：宋林蔚（Linwei Song）；正式域名：`https://fjnuslw.github.io/`。
+更新：2026-12-01。网站作者：宋林蔚（Linwei Song）；正式域名：`https://fjnuslw.github.io/`。
 
 ## 访问任务
 
@@ -26,4 +26,5 @@
 
 - 使用 `node tools/build-site.mjs` 按白名单输出正式静态文件至 `dist/`，严禁直接打包仓库根目录。
 - 每次跨页改动前更新对应 `specs/`，改动后执行 `node tools/stamp-assets.mjs`、`node tools/validate-site.mjs`、`node tools/build-site.mjs`、`node tools/validate-site.mjs --dist`、`git diff --check`，并在桌面与 320px 手机视口核查渲染与交互。
-- 当前活跃视觉与内容变更见 [specs/2026-11-27-site-overhaul/](2026-11-27-site-overhaul/spec.md)。
+- 当前视觉与内容基线见[工作台重塑规格](2026-11-27-site-overhaul/spec.md)。[小织带读](2026-12-01-companion-discovery/spec.md)在首页主视觉提供 4 分钟图解和 Agent 训练两条阅读入口，访客离开主视觉后可从顶栏唤回她；[桌宠互动](2026-12-01-pixel-companion/spec.md)在浏览器中运行。
+- 浏览器标签使用小织的橙白像素头像。SVG 与多尺寸 ICO 在全部正式路由共用，变更后运行资源指纹脚本刷新地址。

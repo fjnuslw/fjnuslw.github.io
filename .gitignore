@@ -32,3 +32,8 @@ desktop.ini
 /.impeccable/questions/
 /.impeccable/reference/
 /.impeccable/review/
+
+# Local Xiao Zhi art studies; the current character sheet and favicon ship.
+/assets/plates/xiaozhi.png
+/specs/2026-12-01-pixel-companion/artwork.md
+/specs/2026-12-01-companion-discovery/artwork.md

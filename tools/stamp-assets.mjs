@@ -20,9 +20,11 @@ for(const name of publicFiles.filter(file=>file.endsWith('.css'))) {
 for(const page of [...publicPages,'blog/template.html']) {
   const file=path.join(root,page); const source=await readFile(file,'utf8');
   let html=source;
-  for(const match of source.matchAll(/(?:href|src)="([^"?]+\.(?:css|js|woff2))(?:\?[^"\s]*)?"/g)) {
-    if(/^(?:https?:|\/\/)/.test(match[1]))continue;
-    const asset=await readFile(path.resolve(path.dirname(file),match[1]));
+  for(const match of source.matchAll(/(?:href|src)="([^"?]+)(?:\?[^"\s]*)?"/g)) {
+    const resource=match[1];
+    if(/^(?:https?:|\/\/)/.test(resource))continue;
+    if(!/\.(?:css|js|woff2)$/.test(resource) && !/(?:^|\/)favicon\.(?:svg|ico)$/.test(resource))continue;
+    const asset=await readFile(path.resolve(path.dirname(file),resource));
     const version=createHash('sha256').update(asset).digest('hex').slice(0,10);
     html=html.replace(match[0],match[0].split('=')[0]+'="'+match[1]+'?v='+version+'"');
   }
