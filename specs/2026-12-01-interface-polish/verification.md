@@ -18,4 +18,6 @@
 
 ## 正式发布
 
-发布后核对 main 的提交、GitHub Pages 的构建与部署作业以及正式域名的页面和资源。
+2026-12-01，`fjnuslw` 将[实现提交 8540378](https://github.com/fjnuslw/fjnuslw.github.io/commit/8540378f9d65177bcf22b28eca985eeb809db1df)推送至 main。GitHub 确认执行人为 `fjnuslw`，`build` 与 `deploy` 作业均成功。[Pages 部署记录](https://github.com/fjnuslw/fjnuslw.github.io/actions/runs/46615180307)
+
+正式域名的 23 次 GET 均返回 HTTP 200，内容与本地白名单构建相符。覆盖 14 个页面、两份 CSS、共享 JavaScript、笔记 JSON、站点地图、三条图标地址与角色图集。文本逐项统一换行后比较，二进制按 SHA-256 比对。界面检查 32/32、小织回归 65/65。[正式首页](https://fjnuslw.github.io/) · [笔记目录](https://fjnuslw.github.io/blog.html)
