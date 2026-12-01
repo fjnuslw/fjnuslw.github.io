@@ -31,3 +31,9 @@ PET06、PET09 还覆盖 485、820、1024、1280px 宽度。上述七组视口的
 - PET10　按 16 × 16 网格绘制[小织头像](../../favicon.svg)，同时导出含 16、32、48 像素三种尺寸的 [ICO](../../favicon.ico)。在深浅背景下检查实际显示尺寸，逐像素比对三个尺寸的 SVG 渲染与 ICO 解码结果，颜色和透明边缘均一致。
 - PET10　14 个正式路由与文章模板使用同一对带内容指纹的图标。对源码及构建目录共 29 个 HTML 逐一解析，嵌套页的地址均能解析到站点根目录。清洁 Chrome 测试配置的标签图标数据库保存了新 ICO 地址，所存 16px 与 32px 位图均和导出像素逐字节一致。本地证据在 `tmp/favicon-release/`。
 - PET10　图标指纹为 SVG `2e5423d876` 和 ICO `a79848d9cb`。再次运行 `node tools/stamp-assets.mjs` 更新 0 页。本次源站校验 15 个 HTML、320 个本地链接，白名单构建输出 62 个文件，构建校验 14 个 HTML、303 个本地链接。
+
+## 正式发布
+
+2026-12-01，[实现提交 ea81e87](https://github.com/fjnuslw/fjnuslw.github.io/commit/ea81e87dd20f7aafe974d7d50a272b5af0be70af) 由 `fjnuslw` 正常推送至 `main`。GitHub Actions 记录的执行人同为 `fjnuslw`，`build` 与 `deploy` 均为 `success`。[部署记录](https://github.com/fjnuslw/fjnuslw.github.io/actions/runs/46597257560)
+
+正式域名上的 20 项 GET 均返回 HTTP 200。14 个页面与本地构建内容一致，另核对了带版本号的 SVG 和 ICO、根目录 ICO、角色图集及页面实际引用的共享 CSS 和 JS。文本比对统一换行，二进制文件按 SHA-256 比对。[正式首页](https://fjnuslw.github.io/) · [标签头像](https://fjnuslw.github.io/favicon.svg?v=2e5423d876)

@@ -4,7 +4,7 @@
 
 | 变更 | 状态 | 范围 |
 | --- | --- | --- |
-| [让小织在首页带读](2026-12-01-companion-discovery/spec.md) | 已验证（本地） | 首屏角色、两条可直接使用的阅读入口与 GPT 白色造型 |
+| [让小织在首页带读](2026-12-01-companion-discovery/spec.md) | 已发布 | 首屏角色、两条带读路线、白色造型与配套的标签头像 |
 | [小织，PC-98 网页桌宠](2026-12-01-pixel-companion/spec.md) | 已验证（本地） | 首页与共享顶栏的原创像素角色、站内向导与笔记推荐 |
 | [个人网站全面重塑与实证内容更新](2026-11-27-site-overhaul/spec.md) | 已验证 | 全面换代为 PC-98 十六色固定视窗视觉与自托管 Fusion Pixel 12px 展示体；主线对齐 2026.11 论文、三段实习、Kaggle/蓝桥杯竞赛与 RepoSocratic 后训练，旧项目降级归档且保留原 URL 与 6 篇历史笔记 |
 | [项目与研究内容更新](2026-10-25-content-refresh/spec.md) | 已取代 | 2026-10-25 内容刷新记录；已并入 2026-11-27 全面重塑，历史记录原样保留 |
@@ -14,7 +14,7 @@
 | [蓝白交替与动态界面重整](2026-09-blue-white/spec.md) | 已取代 | 内容边界并入 2026-09-ink；视觉结论被用户否定，代码以检查点 commit 保留 |
 | [2026-09 个人网站重构](2026-09-portfolio-renewal/spec.md) | 已取代 | 用户认为视觉不统一、动态不足；保留当时记录 |
 
-小织当前的[任务](2026-12-01-companion-discovery/tasks.md)与[本地验收](2026-12-01-companion-discovery/verification.md)记录首屏带读和白色版角色。保留[首版桌宠验收](2026-12-01-pixel-companion/verification.md)供对照。工作台的[改版验收](2026-11-27-site-overhaul/verification.md)、`DESIGN.md` 与 `PRODUCT.md` 继续作为视觉和内容基线。
+小织当前的[任务](2026-12-01-companion-discovery/tasks.md)与[验收及发布记录](2026-12-01-companion-discovery/verification.md)覆盖首屏带读、白色版角色和标签头像。保留[首版桌宠验收](2026-12-01-pixel-companion/verification.md)供对照。工作台的[改版验收](2026-11-27-site-overhaul/verification.md)、`DESIGN.md` 与 `PRODUCT.md` 继续作为视觉和内容基线。
 
 ## 文档规则
 
